@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userOrgId() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.orgId;
+    }
+
+    function sameOrg(orgId) {
+      return signedIn() && userOrgId() == orgId;
+    }
+
+    match /user_handles/{handle} {
+      allow get: if true;
+      allow create: if signedIn()
+          && request.resource.data.uid == request.auth.uid;
+      allow delete: if signedIn()
+          && resource.data.uid == request.auth.uid;
+      allow update: if false;
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow create: if signedIn() && request.auth.uid == userId;
+      allow update: if signedIn() && request.auth.uid == userId;
+      allow delete: if false;
+    }
+
+    match /organizations/{orgId} {
+      allow read: if sameOrg(orgId);
+      allow create: if signedIn()
+          && request.resource.data.ownerUid == request.auth.uid;
+      allow update: if sameOrg(orgId)
+          && resource.data.ownerUid == request.auth.uid;
+      allow delete: if false;
+    }
+
+    match /organizations/{orgId}/products/{productId} {
+      allow read, create, update, delete: if sameOrg(orgId);
+    }
+
+    match /organizations/{orgId}/orders/{orderId} {
+      allow read, create, update, delete: if sameOrg(orgId);
+    }
+  }
+}

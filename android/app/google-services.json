@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "340032859771",
+    "project_id": "coca-drinks",
+    "storage_bucket": "coca-drinks.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:340032859771:android:5d0ec6cc4598f3fbaefcde",
+        "android_client_info": {
+          "package_name": "com.example.coca_drinks"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC5HRgKvoklPjmdbt4tfX1SxoBmt7fDPKE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
